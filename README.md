@@ -1,2 +1,2 @@
-# github-actions-learning-case
-This repository is my learning case of GitHub Actions 
+# Introduction
+    This repository is my study case of GitHub Actions.
