@@ -28,6 +28,5 @@ jobs:
         run: |
           pwd;
           whoami;
-          sw_vers;
-          echo "This step runs on an Ubuntu runner!";
+          echo "This step runs on an MacOS runner, $RUNNER_OS!";
           exit 0;
