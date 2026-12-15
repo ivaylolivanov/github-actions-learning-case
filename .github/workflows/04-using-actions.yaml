@@ -2,13 +2,13 @@ name: "04 Using Actions"
 on: push
 
 jobs:
-  - build:
-      runs-on: "ubuntu-latest"
-      steps:
-        - name: "Checkout code"
-          run: |
-            git fetch -a;
-            git reset --hard origin/main;
+  build:
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Checkout code"
+        run: |
+          git fetch -a;
+          git reset --hard origin/main;
 
-        - name: "Printing Folders"
-          run: 'ls -lA;'
+      - name: "Printing Folders"
+        run: 'ls -lA;'
