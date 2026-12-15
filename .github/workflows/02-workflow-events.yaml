@@ -1,7 +1,9 @@
 name: "02 Workflow events"
 on:
-  - "push"
-  - "workflow_dispatch"
+  push
+  workflow_dispatch
+  schedule:
+    - cron: '*/5 * * * *'
 
 jobs:
   echo:
