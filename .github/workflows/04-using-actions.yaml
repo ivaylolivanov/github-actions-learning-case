@@ -5,6 +5,11 @@ jobs:
   build:
     runs-on: "ubuntu-latest"
     steps:
+      - name: "Diagnostics"
+        run: |
+          pwd;
+          ls -lA;
+
       - name: "Checkout code"
         run: |
           git fetch -a;
