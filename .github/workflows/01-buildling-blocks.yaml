@@ -1,6 +1,5 @@
 name: "01 Building Blocks"
 on:
-  - "push"
   - "workflow_dispatch"
 
 jobs:
@@ -8,11 +7,14 @@ jobs:
     runs-on: "ubuntu-latest"
     steps:
       - run: 'echo "Hello world!";'
-  failed-step:
+  second-step:
     runs-on: "ubuntu-latest"
     steps:
-      - run: '
-        echo "I will fail";
-        exit 1;
-        '
+      - run: |
+        echo "I really do not like this wording, but ... it was part of the exercise, so...";
+        echo "It used to say <I will fail>, but I prefer <I am learning>. xD";
+
+        echo "Now it does well on this step as well.";
+        exit 0;
+
       - run: 'echo "Goodbye!";'
