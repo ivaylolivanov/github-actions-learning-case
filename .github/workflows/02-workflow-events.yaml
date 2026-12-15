@@ -1,0 +1,10 @@
+name: "02 Workflow events"
+on: "push"
+
+jobs:
+  echo:
+    runs-on: "ubuntu-latest"
+    steps:
+      name: "Event name"
+      run: |
+        echo "This is triggered by ${{ github.event_name }}";
