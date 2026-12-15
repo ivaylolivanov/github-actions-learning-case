@@ -1,0 +1,33 @@
+name: "03 - Workflow Runners"
+on: push
+
+jobs:
+  ubuntu-echo:
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Show OS"
+        run: |
+          pwd;
+          whoami;
+          lsb_release -a;
+          echo "This step runs on an Ubuntu runner!";
+          exit 0;
+
+  windows-echo:
+    runs-on: "windows-latest"
+    steps:
+      - name: "Show OS"
+        run: |
+          echo "This step is running on a Windows runner"
+
+  macos-echo:
+    runs-on: "macos-latest"
+    steps:
+      - name: "Show OS"
+        shell: bash
+        run: |
+          pwd;
+          whoami;
+          lsb_release -a;
+          echo "This step runs on an Ubuntu runner!";
+          exit 0;
