@@ -9,6 +9,8 @@ jobs:
         run: |
           pwd;
           ls -lA;
+          echo "Outter one:";
+          ls -lA ../;
 
       - name: "Checkout code"
         run: |
