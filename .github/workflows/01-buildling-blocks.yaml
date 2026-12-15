@@ -11,10 +11,11 @@ jobs:
     runs-on: "ubuntu-latest"
     steps:
       - run: |
-        echo "I really do not like this wording, but ... it was part of the exercise, so...";
-        echo "It used to say <I will fail>, but I prefer <I am learning>. xD";
+          #!/usr/bin/bash
+          echo "I really do not like this wording, but ... it was part of the exercise, so...";
+          echo "It used to say <I will fail>, but I prefer <I am learning>. xD";
 
-        echo "Now it does well on this step as well.";
-        exit 0;
+          echo "Now it does well on this step as well.";
+          exit 0;
 
       - run: 'echo "Goodbye!";'
