@@ -8,5 +8,5 @@ jobs:
     runs-on: "ubuntu-latest"
     steps:
       - name: "Event name"
-      - run: |
+        run: |
            echo "This is triggered by ${{ github.event_name }}";
