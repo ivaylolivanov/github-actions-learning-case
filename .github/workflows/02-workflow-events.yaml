@@ -1,5 +1,6 @@
 name: "02 Workflow events"
-on: "push"
+on:
+  - "push"
 
 jobs:
   echo:
