@@ -5,17 +5,16 @@ jobs:
   build:
     runs-on: "ubuntu-latest"
     steps:
-      - name: "Diagnostics"
-        run: |
-          pwd;
-          ls -lA;
-          echo "Outter one:";
-          ls -lA ../;
-
       - name: "Checkout code"
-        run: |
-          git fetch -a;
-          git reset --hard origin/main;
+        uses: actions/checkout@v7
 
-      - name: "Printing Folders"
-        run: 'ls -lA;'
+      - name: "Setup Nodejs"
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+
+      - name: "Install Dependencies"
+        working-directory: 04-using-actions/react-app
+        run: |
+          npm ci;
+          npm test;
