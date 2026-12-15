@@ -28,6 +28,6 @@ jobs:
         run: |
           pwd;
           whoami;
-          lsb_release -a;
+          sw_vers;
           echo "This step runs on an Ubuntu runner!";
           exit 0;
