@@ -39,8 +39,8 @@ jobs:
         env:
           MY_OVERWRITTEN_VAR: "step"
         run: |
-          echo "Workflow env: ${{ workflow.MY_WORKFLOW_VAR }}";
-          echo "Overwritten env: ${{ workflow.MY_OVERWRITTEN_VAR }}";
+          echo "Workflow env: ${{ env.MY_WORKFLOW_VAR }}";
+          echo "Overwritten env: ${{ env.MY_OVERWRITTEN_VAR }}";
 
       - name: "Print ENV Variables, 2"
         run: |
