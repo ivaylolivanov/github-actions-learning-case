@@ -5,6 +5,7 @@ on:
 
 jobs:
   echo-data:
+    runs-on: "ubuntu-latest"
     steps:
       - name: "Display Information"
         run: |
