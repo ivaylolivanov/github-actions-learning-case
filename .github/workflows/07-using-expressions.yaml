@@ -10,7 +10,7 @@ on:
 jobs:
   echo-expressions:
     runs-on: "ubuntu-latest"
-    if: inputs.debug
+    if: ${{ inputs.debug }}
     steps:
       - name: "Print information"
         run: |
@@ -19,7 +19,7 @@ jobs:
           echo "Commit SHA:   ${{ github.sha }}";
           echo "Runner OS:    ${{ runner.os }}";
       - name: "Debug: ${{ inputs.debug }} Print when triggered from main"
-        if: inputs.debug && (${{ github.ref_name }} == "main")
+        if: ${{ inputs.debug && (github.ref_name == "main") }}
         run: |
           echo "Triggered by: ${{ github.event }}";
           echo "Branch:       ${{ github.ref_name }}";
