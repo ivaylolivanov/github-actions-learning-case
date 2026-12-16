@@ -20,4 +20,5 @@ jobs:
       - name: "Retrieve Variable"
         env:
           MY_VAR: "Testing variable value"
-        run: echo "My variable: $MY_VAR";
+        run:
+          echo "My variable: $MY_VAR";
