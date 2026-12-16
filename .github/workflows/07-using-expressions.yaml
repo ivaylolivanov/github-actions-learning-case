@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: "Print information"
         run: |
-          echo "Triggered by: ${{ github.event }}";
+          echo "Triggered by: ${{ github.event_name }}";
           echo "Branch:       ${{ github.ref_name }}";
           echo "Commit SHA:   ${{ github.sha }}";
           echo "Runner OS:    ${{ runner.os }}";
