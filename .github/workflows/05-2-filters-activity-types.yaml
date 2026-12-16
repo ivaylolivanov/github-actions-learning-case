@@ -1,0 +1,13 @@
+name: "05-2 Event Filters and Activity"
+on:
+  pull_request:
+    types: closed
+    branch:
+      - main
+
+    jobs:
+      echo-closed:
+        runs-on: "ubuntu-latest"
+        steps:
+          - name: "Announcement"
+            run: echo "Running whenever a PR is closed";
