@@ -1,3 +1,21 @@
 # Introduction
 
 This repository is my study case of GitHub Actions.
+
+# My impressions so far
+## Workflows
+- Created at repository level
+- If I have to point something I can liken them to something like classes in the normal programming
+  - They can be reused in other workflows
+  - They can use the so called Actions (just officially supplied workflows by other developers)
+- For some reasons the workflow repository does not have access to the normal code in the same repository ...
+
+## Jobs
+- Run in parallel
+- If they run on the officially provided runners, they start from a clean VM
+
+## Steps
+- Run sequentially
+- Can be other workflows or Actions
+- For a step to run multiline script it requires |(pipe) on the run clause
+- If a specific directory is required, we use "working-directory"
