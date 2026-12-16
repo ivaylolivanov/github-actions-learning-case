@@ -1,9 +1,5 @@
 name: "05-2 Event Filters and Activity"
-on:
-  pull_request:
-    types: closed
-    branch:
-      - main
+on: workflow_dispatch
 
 jobs:
   echo-closed:

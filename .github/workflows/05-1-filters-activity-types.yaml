@@ -1,9 +1,5 @@
 name: "05-1 Filters and Activity types"
-on:
-  pull_request:
-    types: [opened, synchronize]
-    branches:
-      - main
+on: workflow_dispatch
 
 jobs:
   echo:
