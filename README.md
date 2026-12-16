@@ -6,7 +6,7 @@ This repository is my study case of GitHub Actions.
 ## Workflows
 - Created at repository level
 - If I have to point something I can liken them to something like classes in the normal programming
-  - They can be reused in other workflows
+  - They can be reused in other workflows 📦️
   - They can use the so called Actions (just officially supplied workflows by other developers)
 - For some reasons the workflow repository does not have access to the normal code in the same repository ...
 
