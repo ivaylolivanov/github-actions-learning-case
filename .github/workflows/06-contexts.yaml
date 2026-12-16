@@ -6,6 +6,8 @@ on:
 jobs:
   echo-data:
     runs-on: "ubuntu-latest"
+    env:
+      MY_VAR: "Testing variable value"
     steps:
       - name: "Display Information"
         run: |
@@ -18,7 +20,5 @@ jobs:
           echo: "Run number: ${{ github.run_number }}";
 
       - name: "Retrieve Variable"
-        env:
-          MY_VAR: "Testing variable value"
         run: |
           echo "My variable: $MY_VAR";
