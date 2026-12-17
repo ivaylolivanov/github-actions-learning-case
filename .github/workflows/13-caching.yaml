@@ -33,17 +33,21 @@ jobs:
           path: '13-caching/react-app/node_modules'
 
       - name: "Install dependencies"
+        working-directory: 13-caching/react-app
         run: |
           npm ci;
 
       - name: "Testing"
+        working-directory: 13-caching/react-app
         run: |
           npm run test;
 
       - name: "Building"
+        working-directory: 13-caching/react-app
         run: |
           npm run build;
 
       - name: "Deploying to non-prod"
+        working-directory: 13-caching/react-app
         run: |
           echo "Deploying to non-prod...";
