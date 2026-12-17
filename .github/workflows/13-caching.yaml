@@ -1,0 +1,36 @@
+name: "13 - Using caching"
+on:
+  workflow_dispatch:
+    inputs:
+      use-cache:
+        description: "Toggles the usage of caching."
+        types: boolean
+        defaults: true
+
+jobs:
+  build:
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v7
+
+      - name: "Setup nodejs"
+        uses: actions/setup-node@v6
+        with:
+          node-version: '26.x'
+
+      - name: "Install dependencies"
+        run: |
+          npm ci;
+
+      - name: "Testing"
+        run: |
+          npm run test;
+
+      - name: "Building"
+        run: |
+          npm run build;
+
+      - name: "Deploying to non-prod"
+        run: |
+          echo "Deploying to non-prod...";
