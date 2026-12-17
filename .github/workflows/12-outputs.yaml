@@ -13,6 +13,9 @@ jobs:
     runs-on: "ubuntu-latest"
     outputs:
       build-status: ${{ steps.build.outputs.status }}
+      output1: ${{ steps.build.outputs.output1 }}
+      output2: ${{ steps.build.outputs.output2 }}
+
     steps:
       - name: "Print GITHUB_OUTPUT"
         run: |
@@ -22,6 +25,12 @@ jobs:
         id: build
         run: |
           echo "status=${{ inputs.build-status }}" >> $GITHUB_OUTPUT;
+          echo "output1=value1"                    >> $GITHUB_OUTPUT;
+          echo "output2=value2"                    >> $GITHUB_OUTPUT;
+          echo "Current GITHUB_OUTPUT" contents:";
+          cat  "$GITHUB_OUTPUT";
+          echo "mistake=true" > "$GITHUB_OUTPUT";
+          cat  "$GITHUB_OUTPUT";
 
 
   deploy:
