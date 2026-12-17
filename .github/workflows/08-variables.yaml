@@ -27,6 +27,6 @@ jobs:
 
       - name: "Overwrite Job Variable"
         env:
-          OVERWRITTEN: 'I have been overwritten at the job level.'
+          OVERWRITTEN: 'I have been overwritten at the step level.'
         run: |
           echo "Overwritten Step Variable: ${{ env.OVERWRITTEN }}";
