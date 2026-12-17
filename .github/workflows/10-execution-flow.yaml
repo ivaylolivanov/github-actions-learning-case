@@ -64,7 +64,7 @@ jobs:
     runs-on: "ubuntu-latest"
     needs:
       - e2e-tests
-      - load-test
+      - load-tests
     steps:
       - name: "Deploying to prod"
         run: |
