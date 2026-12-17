@@ -15,7 +15,7 @@ jobs:
         run: |
           echo "${{ toJSON(github.event.pull_request.labels) }}";
 
-      - name: "Print PR Labels"
+      - name: "Print iff fix PR"
         if: ${{ failure() && !cancelled() && contains(github.event.pull_request.title, 'fix') }}
         run: |
           echo "Running a bug fix step!";
