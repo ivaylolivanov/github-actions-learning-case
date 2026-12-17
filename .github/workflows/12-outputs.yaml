@@ -29,6 +29,9 @@ jobs:
           echo "output2=value2"                    >> "$GITHUB_OUTPUT";
           echo "Current GITHUB_OUTPUT contents:";
           cat  "$GITHUB_OUTPUT";
+
+      - name: "Step with mistake"
+        run: |
           echo "mistake=true" > "$GITHUB_OUTPUT";
           cat  "$GITHUB_OUTPUT";
 
