@@ -7,20 +7,23 @@ jobs:
   echo-states:
     runs-on: "ubuntu-latest"
     steps:
+      - name: "A sleep step"
+        run: sleep 20;
+
       - name: "Failing Step"
         run: exit 1;
 
       - name: "Skipped Step"
         if: ${{ success() }}
         run: |
-          echo "This step will be executed iff the previous one has executed successfully."
+          echo "This step will be executed iff the previous one has executed SUCCESSFULLY."
 
       - name: "Always executed step"
         if: ${{ !cancelled() }}
         run: |
-          echo "This step will be executed always if the workflow was not cancelled."
+          echo "This step will be executed always iff the workflow WAS NOT cancelled."
 
       - name: "Executed when cancelled step"
         if: ${{ cancelled() }}
         run: |
-          echo "This step will be executed always if the workflow was not cancelled."
+          echo "This step will be executed always iff the workflow WAS cancelled."
