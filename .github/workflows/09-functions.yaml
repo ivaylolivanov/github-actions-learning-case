@@ -7,6 +7,16 @@ jobs:
   echo-states:
     runs-on: "ubuntu-latest"
     steps:
+      - name: "Print PR Title"
+        run: echo "${{ github.event.pull_request.title }}";
+
+      - name: "Print PR Labels"
+        run: echo "${{ toJSON(github.event.pull_request.labels) }}";
+
+        - name: "Print PR Labels"
+          if: ${{ failure() && !cancelled() && contains(github.event.pull_request.title, 'fix') }}
+          run: echo "Running a bug fix step!";
+
       - name: "A sleep step"
         run: sleep 20;
 
