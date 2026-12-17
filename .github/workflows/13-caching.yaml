@@ -4,8 +4,13 @@ on:
     inputs:
       use-cache:
         description: "Toggles the usage of caching."
-        types: boolean
-        defaults: true
+        type: boolean
+        default: true
+      node-version:
+        description: "Nodejs version."
+        type: choice
+        options: [ '26', '24' ]
+        default: '26.x'
 
 jobs:
   build:
@@ -17,7 +22,15 @@ jobs:
       - name: "Setup nodejs"
         uses: actions/setup-node@v6
         with:
-          node-version: '26.x'
+          node-version: ${{ inputs.node-version }}
+
+      - name: "Download cached dependencies"
+        id: cache
+        if: ${{ inputs.use-cache }}
+        uses: actions/cache@v6
+        with:
+          key:  "deps-node-modules-${{ hashFiles('13-caching/react-app/package-lock.json') }}"
+          path: '13-caching/react-app/node_modules'
 
       - name: "Install dependencies"
         run: |
