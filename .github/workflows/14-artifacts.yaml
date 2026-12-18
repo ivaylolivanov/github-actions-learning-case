@@ -1,0 +1,61 @@
+name: "14 - Working with artifacts"
+on:
+  workflow_dispatch:
+
+jobs:
+  trial-build:
+    runs-on: "ubuntu-latest"
+    defaults:
+      run:
+        working-directory: "14-artifacts/react-app"
+
+    steps:
+      - name: "Checkout code"
+        uses: actions/checkout@v7
+
+      - name: "Setup Nodejs"
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24.x'
+
+      - name: "Download cache"
+        id: cache
+        uses: actions/cache@v6
+        with:
+          key:  "deps-node-modules-${{ hashFiles('14-artifacts/react-app/package-lock.json') }}"
+          path: '14-artifacts/react-app/node_modules'
+
+      - name: "Install Dependencies"
+        if: ${{ steps.cache.outputs.cache-hit != 'true' }}
+        run: |
+          npm ci;
+
+      - name: "Unit Tests"
+        run: |
+          npm run test;
+
+      - name: "Build"
+        run: |
+          npm run build;
+
+      - name: "Upload artifacts files"
+        uses: actions/upload-artifact@v7
+        with:
+          name: 'app'
+          path: '14-artifacts/react-app/build'
+
+  deploy:
+    runs-on: "ubuntu-latest"
+    needs:
+      - trial-build
+
+    steps:
+      - name: "Download build files"
+        uses: actions/download-artifact@v8
+        with:
+          name: 'app'
+          path: 'build'
+
+      - name: "Show folder structures"
+        run: |
+          ls -R;
