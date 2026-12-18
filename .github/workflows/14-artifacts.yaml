@@ -42,7 +42,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ env.test-coverage-key }}
-          path: '14-artifacts/react-app/coverag'
+          path: '14-artifacts/react-app/coverage'
 
       - name: "Build"
         run: |
