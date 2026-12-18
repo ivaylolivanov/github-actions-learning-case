@@ -45,6 +45,11 @@ jobs:
         shape: [ 'circle', 'square' ]
         size:  [ 'small',  'large'  ]
         include:
+          - opacity: 50
+          - color: red
+            shape: triangle
+          - shape: circle
+            opacity: 100
           - color: red
             shape: triangle
 
