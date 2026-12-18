@@ -35,3 +35,17 @@ jobs:
         if: ${{ matrix.tag == 'experimental' }}
         run: |
           exit 1;
+
+  include-examples:
+    runs-on: "ubuntu-latest"
+    name: "${{ matrix.color }}-${{ matrix.shape }}-${{ matrix.size }}"
+    strategy:
+      matrix:
+        color: [ 'red',    'green'  ]
+        shape: [ 'circle', 'square' ]
+        size:  [ 'small',  'large'  ]
+
+    steps:
+      - name: "Dummy step"
+        run: |
+          echo "${{ matrix.color }}-${{ matrix.shape }}-${{ matrix.size }}";
