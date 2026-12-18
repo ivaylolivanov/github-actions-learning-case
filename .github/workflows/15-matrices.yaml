@@ -1,0 +1,23 @@
+name: "15 - Working with matrices"
+on:
+  workflow_dispatch:
+
+jobs:
+  backwards-compatibility:
+    name: "${{ matrix.os }}-${{ matrix.node }}"
+    strategy:
+      matrix:
+        node: [ '24.x', '26.x' ]
+        os:
+          - "ubuntu-latest"
+          - "windows-latest"
+    runs-on: "${{ matrix.os }}"
+    steps:
+      - name: "Setup node"
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: "Simulate performing tests"
+        run: |
+          echo "Running tests on ${{ matrix.os }} and NodeJS ${{ matrix.node }}";
