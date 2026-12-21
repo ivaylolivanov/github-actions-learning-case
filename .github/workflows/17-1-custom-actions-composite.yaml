@@ -1,0 +1,33 @@
+name: "17.1 - Composite custom actions"
+on:
+  workflow_dispatch:
+    inputs:
+      work-environment:
+        type: choice
+        options: [ 'staging', 'prod' ]
+run-name: "${{ 17 - 1 - Custom Actions - Composite | env - inputs.work-environment }}"
+env:
+  working-directory: "17-artifacts/react-app"
+
+
+jobs:
+  build:
+    runs-on: "ubuntu-latest"
+    defaults:
+      run:
+        working-directory: "${{ env.working-directory }}"
+
+    steps:
+      - name: "Setup NodeJs and Install Dependencies"
+        uses: "./.github/actions/composite-cache-deps"
+        with:
+          working-dir: "${{ env.working-directory }}"
+          node-version: '26.x'
+
+      - name: "Tests"
+        shell: bash
+        run: 'npm run test;'
+
+      - name: "Build"
+        shell: bash
+        run: 'npm run build;'
