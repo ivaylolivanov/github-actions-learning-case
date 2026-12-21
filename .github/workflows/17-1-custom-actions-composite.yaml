@@ -5,7 +5,7 @@ on:
       work-environment:
         type: choice
         options: [ 'staging', 'prod' ]
-run-name: "${{ 17 - 1 - Custom Actions - Composite | env - inputs.work-environment }}"
+run-name: "17 - 1 - Custom Actions - Composite | env - ${{ inputs.work-environment }}"
 env:
   working-directory: "17-artifacts/react-app"
 
