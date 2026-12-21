@@ -28,12 +28,12 @@ runs:
         path: "${{ inputs.working-dir }}/node_modules"
 
     - name: "Install dependencies, NOT omitting dev"
-      if: ${{ steps.cache.outputs.cache-hit != 'true' && env.target-env == 'staging' }}
+      if: ${{ (steps.cache.outputs.cache-hit != 'true') && (inputs.target-env == 'staging') }}
       working-directory: ${{ inputs.working-dir }}
       shell: bash
       run: npm ci;
 
     - name: "Install dependencies, omitting dev"
-      if: ${{ steps.cache.outputs.cache-hit != 'true' && env.target-env == 'prod' }}
+      if: ${{ (steps.cache.outputs.cache-hit != 'true') && (inputs.target-env == 'prod') }}
       shell: bash
       run: npm ci --omit=dev;
