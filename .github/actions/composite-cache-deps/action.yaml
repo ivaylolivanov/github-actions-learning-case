@@ -27,13 +27,7 @@ runs:
         key:  "node-modules-${{ inputs.target-env }}-${{ hashFiles(format('{0}/{1}', inputs.working-dir, 'package-lock.json')) }}"
         path: "${{ inputs.working-dir }}/node_modules"
 
-    - name: "Install dependencies, NOT omitting dev"
-      if: ${{ (steps.cache.outputs.cache-hit != 'true') && (inputs.target-env == 'staging') }}
-      working-directory: ${{ inputs.working-dir }}
+    - name: "Install dependencies - ${{ inputs.target-env }}"
+      if: ${{ steps.cache.outputs.cache-hit != 'true' }}
       shell: bash
-      run: npm ci;
-
-    - name: "Install dependencies, omitting dev"
-      if: ${{ (steps.cache.outputs.cache-hit != 'true') && (inputs.target-env == 'prod') }}
-      shell: bash
-      run: npm ci --omit=dev;
+      run: ${{ inputs.target-env == 'staging' && 'npm ci' || 'npm ci --omit=dev' }}
