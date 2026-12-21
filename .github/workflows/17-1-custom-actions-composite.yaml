@@ -22,10 +22,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: "Setup NodeJs and Install Dependencies"
-        uses: '.github/actions/composite-cache-deps'
+        uses: './.github/actions/composite-cache-deps'
         with:
-          working-dir: "${{ env.working-directory }}"
           node-version: '26.x'
+          working-dir: "${{ env.working-directory }}"
 
       - name: "Tests"
         shell: bash
