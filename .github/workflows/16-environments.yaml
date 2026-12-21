@@ -1,0 +1,20 @@
+name: "16 - Working with environments"
+run-name: "16 - Working with Environments | env - ${{ }}"
+on:
+  workflow_dispatch:
+    inputs:
+      target-env:
+        type: environment
+        default: 'staging'
+
+
+jobs:
+  echo:
+    runs-on: "ubuntu-latest"
+    environment: ${{ inputs.target-env }}
+    env:
+      my-env-variable: ${{ vars.MY_ENV_VALUE || 'default value'}}
+    steps:
+      - name: "Print variables"
+        run: |
+          echo "Env variable: ${{ vars.my-env-variable }}";
