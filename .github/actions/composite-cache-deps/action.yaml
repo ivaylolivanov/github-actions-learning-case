@@ -24,7 +24,7 @@ runs:
       id: cache
       uses: actions/cache@v6
       with:
-        key:  "node-modules-${{ env.target-env }}-${{ hashFiles(format('{0}/{1}', inputs.working-dir, 'package-lock.json')) }}"
+        key:  "node-modules-${{ inputs.target-env }}-${{ hashFiles(format('{0}/{1}', inputs.working-dir, 'package-lock.json')) }}"
         path: "${{ inputs.working-dir }}/node_modules"
 
     - name: "Install dependencies, NOT omitting dev"
