@@ -1,12 +1,16 @@
 name: "Cache Node and NPM Dependencies"
 description: "This action allows to cache both Node and NPM dependencies based on the package-lock.json file."
 inputs:
+  target-env:
+    description: "Select working environment."
+    type: environment
+    default: 'staging'
   node-version:
     description: "NodeJS version."
     default: '24.x'
   working-dir:
-      description: "The working directory for the application."
-      default: '.'
+    description: "The working directory for the application."
+    default: '.'
 
 runs:
   using: composite
@@ -20,11 +24,16 @@ runs:
       id: cache
       uses: actions/cache@v6
       with:
-        key:  "node-modules-${{ hashFiles(format('{0}/{1}', inputs.working-dir, 'package-lock.json')) }}"
+        key:  "node-modules-${{ env.target-env }}-${{ hashFiles(format('{0}/{1}', inputs.working-dir, 'package-lock.json')) }}"
         path: "${{ inputs.working-dir }}/node_modules"
 
     - name: "Install dependencies"
       if: ${{ steps.cache.outputs.cache-hit != 'true' }}
       working-directory: ${{ inputs.working-dir }}
       shell: bash
-      run: npm ci
+      run: |
+        if [ "${{ env.target-env == 'staging' }}" ]; then
+            npm ci --omit=dev;
+        else
+            npm ci;
+        fi
