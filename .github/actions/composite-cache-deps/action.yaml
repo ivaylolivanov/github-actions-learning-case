@@ -34,6 +34,6 @@ runs:
       run: npm ci;
 
     - name: "Install dependencies, omitting dev"
-      if: ${{ steps.cache.outputs.cache-hit != 'true' && env.target-env == 'prod }}
+      if: ${{ steps.cache.outputs.cache-hit != 'true' && env.target-env == 'prod' }}
       shell: bash
       run: npm ci --omit=dev;
