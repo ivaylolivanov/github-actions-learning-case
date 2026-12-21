@@ -23,4 +23,4 @@ jobs:
     steps:
       - name: "Print variables"
         run: |
-          echo "Deploying to prod;
+          echo "Deploying to prod";
