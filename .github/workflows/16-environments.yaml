@@ -1,5 +1,5 @@
 name: "16 - Working with environments"
-run-name: "16 - Working with Environments | env - ${{ }}"
+run-name: "16 - Working with Environments | env - ${{ inputs.target-env }}"
 on:
   workflow_dispatch:
     inputs:
