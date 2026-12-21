@@ -27,4 +27,4 @@ runs:
       if: ${{ steps.cache.outputs.cache-hit != 'true' }}
       working-directory: ${{ inputs.working-dir }}
       shell: bash
-      steps: npm ci
+      run: npm ci
