@@ -31,3 +31,4 @@ runs:
       if: ${{ steps.cache.outputs.cache-hit != 'true' }}
       shell: bash
       run: ${{ inputs.target-env == 'staging' && 'npm ci' || 'npm ci --omit=dev' }}
+      working-directory: ${{ inputs.working-dir }}
