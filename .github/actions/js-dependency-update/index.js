@@ -52,7 +52,7 @@ async function run()
     core.info(`[js-dependency-update] : target branch is ${targetBranch}`);
     core.info(`[js-dependency-update] : working directory is ${workDir}`);
 
-    await exec.exec("npm update", [], {
+    await exec.exec('npm update', [], {
         cwd: workDir,
     });
 
@@ -60,7 +60,7 @@ async function run()
         'git status -s package*.json',
         [],
         {
-            cwd: workingDir,
+            cwd: workDir,
         }
     );
 
