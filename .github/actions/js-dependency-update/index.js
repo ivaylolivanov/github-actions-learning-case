@@ -1,5 +1,6 @@
-const core = require('@actions/core');
-const exec = require('@actions/exec');
+const core   = require('@actions/core');
+const exec   = require('@actions/exec');
+const github = require('@actions/github');
 
 function validateBranchName(branchName)
 {
@@ -23,7 +24,11 @@ async function run()
     const ghToken      = core.getInput("gh-token");
     const debug        = core.getBooleanInput("debug");
 
+    const commonExecOpts = {
+        cwd: workDir,
+    };
     core.setSecret(ghToken);
+
     if (!validateBranchName(baseBranch))
     {
         core.setFailed(
@@ -48,26 +53,65 @@ async function run()
         return;
     }
 
-    core.info(`[js-dependency-update] : base branch is ${baseBranch}`);
-    core.info(`[js-dependency-update] : target branch is ${targetBranch}`);
-    core.info(`[js-dependency-update] : working directory is ${workDir}`);
+    core.info(`[js-dependency-update]: base branch is ${baseBranch}`);
+    core.info(`[js-dependency-update]: target branch is ${targetBranch}`);
+    core.info(`[js-dependency-update]: working directory is ${workDir}`);
 
     await exec.exec('npm update', [], {
-        cwd: workDir,
+        ...commonExecOpts
     });
 
     const gitStatus = await exec.getExecOutput(
         'git status -s package*.json',
         [],
         {
-            cwd: workDir,
+            ...commonExecOpts
         }
     );
 
-    if (gitStatus.stdout.length > 0) {
-        core.info('[js-dependency-update] : There are updates available!');
-    } else {
-        core.info('[js-dependency-update] : No updates at this point in time.');
+    if (gitStatus.stdout.length > 0)
+    {
+        core.info('[js-dependency-update]: There are updates available!');
+
+        await exec.exec(`git config --global user.name "gh-automation"`);
+        await exec.exec(`git config --global user.email "gh-automation@email.com"`);
+        await exec.exec(`git checkout -b ${targetBranch}`, [], {
+            ...commonExecOpts,
+        });
+        await exec.exec(`git add -- package.json package-lock.json`, [], {
+            ...commonExecOpts,
+        });
+        await exec.exec(`git commit -m "[AUTO] Update dependencies`, [], {
+            ...commonExecOpts,
+        });
+        await exec.exec(`git push -u origin ${targetBranch} --force`, [], {
+            ...commonExecOpts,
+        });
+
+        const octokit = github.getOctokit(ghToken);
+        try
+        {
+            await octokit.rest.pulls.create(
+                {
+                    owner: github.context.repo.owner,
+                    repo: github.context.repo.repo,
+                    title: `Update NPM dependencies`,
+                    body: `This pull request updates NPM dependencies`,
+                    base: baseBranch,
+                    head: targetBranch,
+                }
+            );
+        }
+        catch (e)
+        {
+            core.error('[js-dependency-update]: Something went wrong while creating the PR. Check logs below.');
+            core.setFailed(e.message);
+            core.error(e);
+        }
+    }
+    else
+    {
+        core.info('[js-dependency-update]: No updates at this point in time.');
     }
 
     core.info('This is my first custom js action.');
