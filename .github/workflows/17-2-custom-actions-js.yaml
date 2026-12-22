@@ -1,7 +1,21 @@
 name: "17.2 - Custom Actions - JS"
-run-name: "17.2 - Custom Actions - JS"
+run-name: "17.2 - Custom Actions - JS | Base: ${{ inputs.BASE_BRANCH }}, Target: ${{ inputs.TARGET_BRANCH }}, Working Directory: ${{ inputs.WORKING_DIRECTORY }}"
 on:
   workflow_dispatch:
+    inputs:
+      BASE_BRANCH:
+        defaults: 'main'
+        type: string
+      TARGET_BRANCH:
+        defaults: 'update-dependencies'
+        type: string
+      WORKING_DIRECTORY:
+        defaults: '.'
+        type: string
+      DEBUG:
+        defaults: false
+        type: boolean
+
 
 jobs:
   dependency-update:
@@ -12,3 +26,9 @@ jobs:
 
       - name: "Check for dependencies update"
         uses: './.github/actions/js-dependency-update'
+        with:
+          base-branch:       ${{ inputs.BASE_BRANCH }}
+          target-branch:     ${{ inputs.TARGET_BRANCH }}
+          working-directory: ${{ inputs.WORKING_DIRECTORY }}
+          gh-token:          ${{ secrets.GITHUB_TOKEN }}
+          debug:             ${{ inputs.DEBUG }}
