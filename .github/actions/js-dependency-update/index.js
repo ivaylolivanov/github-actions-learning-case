@@ -114,7 +114,7 @@ async function run()
         await exec.exec(`git add -- package.json package-lock.json`, [], {
             ...commonExecOpts,
         });
-        await exec.exec(`git commit -m "[AUTO] Update dependencies`, [], {
+        await exec.exec(`git commit -m "[AUTO] Update dependencies"`, [], {
             ...commonExecOpts,
         });
         await exec.exec(`git push -u origin ${targetBranch} --force`, [], {
