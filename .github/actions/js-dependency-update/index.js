@@ -15,12 +15,19 @@ function validateDirName(dirName)
     return state;
 }
 
+async function setupGit()
+{
+    await exec.exec(`git config --global user.name "gh-automation"`);
+    await exec.exec(`git config --global user.email "gh-automation@email.com"`);
+}
+
 async function requestPull(sourceBranch, targetBranch, token)
 {
-    const [owner, repo] = process.env.GITHUB_REPOSITORY.split('/');
+    const owner = 'ivaylolivanov';
+    const repo  = 'github-actions-learning-case';
 
     const response = await fetch(
-        `${process.env.GITHUB_API_URL}/${owner}/${repo}/pulls`,
+        `https://github.com/${owner}/${repo}/pulls`,
         {
             method: "POST",
             headers: {
@@ -31,16 +38,16 @@ async function requestPull(sourceBranch, targetBranch, token)
             },
             body: JSON.stringify({
                 title: "Automated Pull Request",
-                head: sourceBranch,
-                base: targetBranch,
+                head: targetBranch,
+                base: sourceBranch,
                 body: "Pull request created automatically using JavaScript."
             })
         }
     );
 
     const result = await response.json();
-
-    if (!response.ok) {
+    if (!response.ok)
+    {
         throw new Error(`Failed to create PR: ${JSON.stringify(result)}`);
     }
 
@@ -106,8 +113,7 @@ async function run()
 
         const repoUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}`;
 
-        await exec.exec(`git config --global user.name "gh-automation"`);
-        await exec.exec(`git config --global user.email "gh-automation@email.com"`);
+        await setupGit();
         await exec.exec(`git checkout -b ${targetBranch}`, [], {
             ...commonExecOpts,
         });
