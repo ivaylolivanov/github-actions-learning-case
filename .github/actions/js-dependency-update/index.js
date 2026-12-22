@@ -105,7 +105,6 @@ async function run()
 
         const repoUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}`;
 
-
         await exec.exec(`git config --global user.name "gh-automation"`);
         await exec.exec(`git config --global user.email "gh-automation@email.com"`);
         await exec.exec(`git checkout -b ${targetBranch}`, [], {
@@ -122,8 +121,8 @@ async function run()
         });
 
         requestPull(
-            github.context.repo.owner,
-            github.context.repo.repo,
+            'ivaylolivanov',
+            'github-actions-learning-case',
             baseBranch,
             targetBranch
         );
