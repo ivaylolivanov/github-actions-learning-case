@@ -16,11 +16,12 @@ function validateDirName(dirName)
     return state;
 }
 
-async function requestPull(owner, repo, sourceBranch, targetBranch) {
-    const token = process.env.GITHUB_TOKEN;
+async function requestPull(sourceBranch, targetBranch, token)
+{
+    const [owner, repo] = process.env.GITHUB_REPOSITORY.split('/');
 
     const response = await fetch(
-        `https://api.github.com/repos/${owner}/${repo}/pulls`,
+        `${process.env.GITHUB_API_URL}/${owner}/${repo}/pulls`,
         {
             method: "POST",
             headers: {
@@ -121,15 +122,11 @@ async function run()
             ...commonExecOpts,
         });
 
-        const octokit = github.getOctokit(ghToken);
-        await octokit.rest.pulls.create({
-            owner: github.context.repo.owner,
-            repo: github.context.repo.repo,
-            title: `Update NPM dependencies`,
-            body: `This pull request updates NPM packages`,
-            base: baseBranch,
-            head: targetBranch
-        });
+        requestPull(
+            baseBranch,
+            targetBranch,
+            ghToken
+        );
     }
     else
     {
