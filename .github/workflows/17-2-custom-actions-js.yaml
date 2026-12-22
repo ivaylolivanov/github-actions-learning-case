@@ -1,0 +1,14 @@
+name: "17.2 - Custom Actions - JS"
+run-name: "17.2 - Custom Actions - JS"
+on:
+  workflow_dispatch:
+
+jobs:
+  dependency-update:
+    runs-on: "ubunut-latest"
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v7
+
+      - name: "Check for dependencies update"
+        uses: './.github/actions/js-dependency-update'
