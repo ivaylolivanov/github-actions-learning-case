@@ -15,6 +15,37 @@ function validateDirName(dirName)
     return state;
 }
 
+async function requestPull(owner, repo, sourceBranch, targetBranch) {
+    const token = process.env.GITHUB_TOKEN;
+
+    const response = await fetch(
+        `https://api.github.com/repos/${owner}/${repo}/pulls`,
+        {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${token}`,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json",
+                "X-GitHub-Api-Version": "2022-11-28"
+            },
+            body: JSON.stringify({
+                title: "Automated Pull Request",
+                head: sourceBranch,
+                base: targetBranch,
+                body: "Pull request created automatically using JavaScript."
+            })
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(`Failed to create PR: ${JSON.stringify(result)}`);
+    }
+
+    return result.html_url;
+}
+
 async function run()
 {
     const baseBranch   = core.getInput("base-branch");
@@ -89,9 +120,13 @@ async function run()
         await exec.exec(`git push -u origin ${targetBranch} --force`, [], {
             ...commonExecOpts,
         });
-        await exec.exec(`git request-pull ${baseBranch} ${repoUrl} ${targetBranch}`, [], {
-            ...commonExecOpts,
-        });
+
+        requestPull(
+            github.context.repo.owner,
+            github.context.repo.repo,
+            baseBranch,
+            targetBranch
+        );
     }
     else
     {
