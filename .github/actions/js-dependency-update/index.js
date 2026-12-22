@@ -1,5 +1,6 @@
 const core   = require('@actions/core');
 const exec   = require('@actions/exec');
+const github = require('@actions/github');
 
 function validateBranchName(branchName)
 {
@@ -120,12 +121,15 @@ async function run()
             ...commonExecOpts,
         });
 
-        requestPull(
-            'ivaylolivanov',
-            'github-actions-learning-case',
-            baseBranch,
-            targetBranch
-        );
+        const octokit = github.getOctokit(ghToken);
+        await octokit.rest.pulls.create({
+            owner: github.context.repo.owner,
+            repo: github.context.repo.repo,
+            title: `Update NPM dependencies`,
+            body: `This pull request updates NPM packages`,
+            base: baseBranch,
+            head: targetBranch
+        });
     }
     else
     {
