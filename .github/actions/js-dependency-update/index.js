@@ -72,6 +72,9 @@ async function run()
     {
         core.info('[js-dependency-update]: There are updates available!');
 
+        const repoUrl = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}`;
+
+
         await exec.exec(`git config --global user.name "gh-automation"`);
         await exec.exec(`git config --global user.email "gh-automation@email.com"`);
         await exec.exec(`git checkout -b ${targetBranch}`, [], {
@@ -86,7 +89,9 @@ async function run()
         await exec.exec(`git push -u origin ${targetBranch} --force`, [], {
             ...commonExecOpts,
         });
-
+        await exec.exec(`git request-pull ${baseBranch} ${repoUrl} ${targetBranch}`, [], {
+            ...commonExecOpts,
+        });
     }
     else
     {
