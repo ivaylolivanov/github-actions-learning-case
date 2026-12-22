@@ -1,6 +1,5 @@
 const core   = require('@actions/core');
 const exec   = require('@actions/exec');
-const github = require('@actions/github');
 
 function validateBranchName(branchName)
 {
@@ -88,26 +87,6 @@ async function run()
             ...commonExecOpts,
         });
 
-        const octokit = github.getOctokit(ghToken);
-        try
-        {
-            await octokit.rest.pulls.create(
-                {
-                    owner: github.context.repo.owner,
-                    repo: github.context.repo.repo,
-                    title: `Update NPM dependencies`,
-                    body: `This pull request updates NPM dependencies`,
-                    base: baseBranch,
-                    head: targetBranch,
-                }
-            );
-        }
-        catch (e)
-        {
-            core.error('[js-dependency-update]: Something went wrong while creating the PR. Check logs below.');
-            core.setFailed(e.message);
-            core.error(e);
-        }
     }
     else
     {
