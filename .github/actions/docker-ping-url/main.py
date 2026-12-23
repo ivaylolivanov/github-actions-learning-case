@@ -27,8 +27,8 @@ def ping_url(url: str, delay: int, max_trials: int):
 def run() -> bool:
     """GitHub's Custom docker action entrypoint. """
     url        = os.getenv('INPUT_URL')
-    max_trials = os.getenv('INPUT_MAX_TRIALS')
-    delay      = os.getenv('INPUT_DELAY')
+    max_trials = int(os.getenv('INPUT_MAX_TRIALS'))
+    delay      = int(os.getenv('INPUT_DELAY'))
 
     ping_failed = not ping_url(url, max_trials, delay)
     if ping_failed:
