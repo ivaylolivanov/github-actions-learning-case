@@ -17,5 +17,5 @@ jobs:
       - name: "Print Outputs"
         shell: bash
         run: |
-          "Build status: ${{ deploy.outputs.build-status }}"
-          "URL:          ${{ deploy.outputs.url }}"
+          echo "Build status: ${{ steps.deploy.outputs.build-status }}";
+          echo "URL:          ${{ steps.deploy.outputs.url }}";
