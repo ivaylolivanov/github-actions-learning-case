@@ -5,8 +5,14 @@ on:
       url:
         description: "The URL which is getting pinged."
         requried: true
-        type: string
-        default: 'https://www.google.com'
+        type: choice
+        default: [ 'https://www.google.com', 'https://www.as1dfasdf.com' ]
+      max_trials:
+        description: "Maximum numbers of trials until actions fails."
+        default: '10'
+      delay:
+        description: "Delay in seconds between trials."
+        default: '5'
 
 
 jobs:
@@ -17,4 +23,6 @@ jobs:
       - name: "Ping URL"
         uses: './.github/actions/docker-ping-url'
         with:
-          url: ${{ inputs.url }}
+          url:        ${{ inputs.url }}
+          max_trials: ${{ inputs.max_trials }}
+          delay:      ${{ inputs.delay }}

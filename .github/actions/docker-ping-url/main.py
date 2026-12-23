@@ -1,2 +1,39 @@
+import requests
+import time
+import os
+
+
+def ping_url(url: str, delay: int, max_trials: int):
+    """
+    A function that pings a URL, delays and tries again.
+
+    Keyword Arguments:
+    url        -- A string remote location.
+    delay      -- Time between tries.
+    max_trials -- Maximum tries to reach the address.
+    """
+    tried: int = 0
+    while tried < max_trials:
+        response = requests.get(url)
+        if response.status_code == requests.codes.ok:
+            return True
+
+        time.sleep(delay)
+        tried += 1
+
+    return False
+
+
+def run() -> bool:
+    """GitHub's Custom docker action entrypoint. """
+    url        = os.getenv('INPUT_URL')
+    max_trials = os.getenv('INPUT_MAX_TRIALS')
+    delay      = os.getenv('INPUT_DELAY')
+
+    ping_failed = not ping_url(url, max_trials, delay)
+    if ping_failed:
+        raise ConnectionError(f'Failed to reach {url}')
+
+
 if __name__ == "__main__":
-    print("Hello!")
+    run()

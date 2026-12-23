@@ -4,14 +4,14 @@ inputs:
   url:
     description: "URL to ping."
     type: string
-    require: true
+    required: true
   max_trials:
     description: "Maximum numbers of trials until actions fails."
-    require: true
+    required: true
     default: '10'
   delay:
     description: "Delay in seconds between trials."
-    require: true
+    required: true
     default: '5'
 
 
