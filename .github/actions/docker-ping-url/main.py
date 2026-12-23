@@ -26,6 +26,13 @@ def ping_url(url: str, delay: int, max_trials: int):
     return False
 
 
+def write2outputs(key: str, value: bool):
+    """Writes the result to the GitHub Custom Actions's output."""
+    outputs_location = os.getenv('GITHUB_OUTPUT')
+    with open(outputs_location, 'a') as outputs_fh:
+        outputs_fh.write(f'{key}={value}')
+
+
 def run() -> bool:
     """GitHub's Custom docker action entrypoint. """
     url        = os.getenv('INPUT_URL')
@@ -34,7 +41,10 @@ def run() -> bool:
 
     ping_failed = not ping_url(url, max_trials, delay)
     if ping_failed:
+        write2outputs('url-reachable', False)
         raise ConnectionError(f'Failed to reach {url}')
+
+    write2outputs('url-reachable', True)
 
 
 if __name__ == "__main__":
