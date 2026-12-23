@@ -16,8 +16,10 @@ def ping_url(url: str, delay: int, max_trials: int):
     while tried < max_trials:
         response = requests.get(url)
         if response.status_code == requests.codes.ok:
+            print(f"{url} was reached successfully reached! Closing ...")
             return True
 
+        print(f"Failed to reach {url}, retrying in {delay} ...")
         time.sleep(delay)
         tried += 1
 
