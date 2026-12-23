@@ -6,7 +6,8 @@ on:
         description: "The URL which is getting pinged."
         requried: true
         type: choice
-        default: [ 'https://www.google.com', 'https://www.as1dfasdf.com' ]
+        options: [ 'https://www.google.com', 'https://www.as1dfasdf.com' ]
+        default: 'https://www.google.com'
       max_trials:
         description: "Maximum numbers of trials until actions fails."
         default: '10'
