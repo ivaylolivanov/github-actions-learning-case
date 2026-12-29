@@ -40,6 +40,6 @@ jobs:
     runs-on: "ubuntu-latest"
     steps:
       - uses: actions/checkout@v7
-      - uses: .github/actions/security-safe-input
+      - uses: ./.github/actions/security-safe-input
         with:
           pr-title: ${{ github.event.pull_request.title }}
