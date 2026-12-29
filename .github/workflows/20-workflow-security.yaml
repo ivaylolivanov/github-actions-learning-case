@@ -1,6 +1,6 @@
 name: "20 - Workflow Security"
 on:
-  pull_request
+  pull_request:
 
 jobs:
   unsafe-pr:
