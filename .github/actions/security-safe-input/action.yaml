@@ -1,0 +1,11 @@
+name: "Safe Title Check"
+description: "Safely check the title of a request to pull."
+
+inputs:
+  pr-title:
+    description: "The PR title"
+    required: true
+
+runs:
+  using: node24
+  main: index.js

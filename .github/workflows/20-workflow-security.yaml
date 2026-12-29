@@ -35,3 +35,11 @@ jobs:
               echo "PR is NOT a feature";
               exit 1;
           fi
+
+  js-safest-pr:
+    runs-on: "ubuntu-latest"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: .github/actions/security-safe-input
+        with:
+          pr-title: ${{ github.event.pull_request.title }}
