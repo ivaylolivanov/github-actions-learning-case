@@ -14,14 +14,18 @@ def ping_url(url: str, delay: int, max_trials: int):
     """
     tried: int = 0
     while tried < max_trials:
-        response = requests.get(url)
-        if response.status_code == requests.codes.ok:
-            print(f"{url} was reached successfully reached! Closing ...")
-            return True
-
-        print(f"Failed to reach {url}, retrying in {delay} ...")
-        time.sleep(delay)
-        tried += 1
+        try:
+            response = requests.get(url)
+            if response.status_code == requests.codes.ok:
+                print(f"{url} was reached successfully reached! Closing ...")
+                return True
+        except requests.ConnectionError:
+            print(f"Failed to reach {url}, retrying in {delay} ...")
+            time.sleep(delay)
+            tried += 1
+        except requests.exceptions.MissingSchema:
+            print(f"Inavlid URL format: {url}.")
+            return False
 
     return False
 
