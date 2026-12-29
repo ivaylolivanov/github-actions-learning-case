@@ -18,3 +18,20 @@ jobs:
               echo "PR is NOT a feature";
               exit 1;
           fi
+
+  safer-pr:
+    runs-on: "ubuntu-latest"
+    steps:
+      - uses: actions/checkout@v7
+      - name: "Check PR Title"
+        env:
+          TITLE: "${{ github.event.pull_request.title }}"
+        shell: bash
+        run: |
+          if [[ "${{ env.TITLE }}" =~ ^feat ]]; then
+              echo "PR is a feature";
+              exit 0;
+          else
+              echo "PR is NOT a feature";
+              exit 1;
+          fi
