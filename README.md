@@ -29,3 +29,7 @@ This repository is my study case of GitHub Actions.
 - Depending on the level could be visible by different workflows or even different repositories
 - Environments provide options to define global variables that could be switched inside the workflow depending on the usecases
   - Using the keyword "environment"
+
+
+# Workflow Security
+- Just a dummy entry
